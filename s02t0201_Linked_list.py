@@ -1,3 +1,4 @@
+#Creando la clase nodo
 class Node:
     # Constructor
     def __init__(self, data=None):
@@ -27,7 +28,4 @@ node_02.next=node_03
 current = node_01
 while current: 
     print(current.data,end="->")
-    current = current.next
-print(" ")
-
-
+    current = current.n
