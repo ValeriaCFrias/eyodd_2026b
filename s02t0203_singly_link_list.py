@@ -3,16 +3,14 @@ from s02t0201_Linked_list import Node
 
 # Creando la clase de una lista enlazada
 class SinglyLinkedList:
-    # Constructor 
+    # Constructor
     def __init__(self):
         self.head = None
         self.tail = None
         self.size = 0
 
-    # Busqueda de datos en la lista 
+    # Busqueda de datos en la lista
     def search(self, data):
-        if self.head is None:
-            return None
         for value in self.head.iter():
             if value.lower() == data.lower():
                 return value
@@ -20,34 +18,19 @@ class SinglyLinkedList:
 
     # Metodo de insercion de Nodo en la lista
     def append(self, data):
-        # Creo el nodo 
+        # Creo el nodo
         new_node = Node(data)
-        #Si hay un tail el nuevo nodo pasa a ser el nuevo tail
+        # Si hay un tail el nuevo nodo pasa a ser el nuevo tail
         if self.tail:
             self.tail.next = new_node
             self.tail = new_node
 
-        # S ino hay un tail
+        # Sino hay un tail
         else:
             self.tail = new_node
             self.head = new_node
         # Se incrementa size en 1
         self.size += 1
-
-
-        # Si la lista esta vacia,
-        # apuntamos el head al nuevo nodo que se creo
-        #if not self.head:
-            #self.head = new_node
-            #return
-        # Si la lista no esta vacia, hay que recorrer el nodo
-        # al final de la lista
-        #Estableciendo el nodo actual como el primero de la lista
-        # Current_node = self.head
-        #while Current_node.next:
-            #Current_node = Current_node.next
-
-        #Current_node.next = new_node
 
     # Insertando en posicion media
     # [a ---> b ---> c] 0  4
@@ -69,6 +52,7 @@ class SinglyLinkedList:
             # Incremento en 1 el tamaño
             self.size += 1
             return
+
         # Creando variables de control para las inserciones intermedias
         current = self.head
         prev = None
@@ -90,7 +74,8 @@ class SinglyLinkedList:
         new_node.next = current
         prev.next = new_node
         self.size += 1
-    # Borrando el primer elemento de la lista 
+
+    # Borrando el primer elemento de la lista
     def delete_first_node(self):
         # Esta la lista vacia
         if self.head is None:
@@ -98,12 +83,12 @@ class SinglyLinkedList:
             return None
         deleted_data = self.head.data
         self.head = self.head.next
-        #Quedo la lista vacia ahora?
+        # Quedo la lista vacia ahora?
         if self.head is None:
             self.tail = None
-        # Actializando propiedad size
+        # Actualizando propiedad size
         self.size -= 1
-        #Retornamos el dato del nodo que borramos
+        # Retornamos el dato del nodo que borramos
         return deleted_data
 
     def delete_last_node(self):
@@ -129,35 +114,6 @@ class SinglyLinkedList:
         self.size -= 1
         return delete_data
 
-    # Eliminando un nodo por su valor
-    def delete_by_value(self, value):
-        # CASO 1: Si la lista esta vacia, no se puede eliminar nada
-        if self.head is None:
-            print("Lista vacia, no se puede eliminar nada")
-            return None
-        # CASO 2: Si el nodo a eliminar es el primer nodo
-        if self.head.data == value:
-            return self.delete_first_node()
-        # CASO 3: Que el nodo a borrar esta en medio de la lista
-        # Nos posicionamos en el primer nodo
-        current = self.head
-        # Iteramos
-        while current.next and current.next.data != value:
-            current = current.next
-        # Si llegamos al final y no se encontro el valor
-        if current.next is None:
-            print(f"No se encontro el valor {value} en la lista")
-            return None
-        # Se se encontro el valor
-        deleted_value = current.next.data
-        current.next = current.next.next
-        # SI el nodo a eliminarse es el ultimo, se debe actualizar el tail
-        if current.next is None:
-            self.tail = current
-        self.size -= 1
-        return deleted_value
-        
-
     def print_list(self):
         current = self.head
         while current:
@@ -167,24 +123,18 @@ class SinglyLinkedList:
 
 # ! Creo funcion principal
 def main():
-    #Creando una instancia de una lista enlazada
+    # Creando una instancia de una lista enlazada
     My_List = SinglyLinkedList()
-    #Agregamos elementos de la lista
+    # Agregamos elementos de la lista
     My_List.append("Strong bread flour")
-    My_List.append("Fresh baker´s yeast")
+    My_List.append("Fresh baker's yeast")
     My_List.append("Sugar")
     My_List.append("Eggs")
 
-    # Borrando lista 
-    del_value = My_List.delete_by_value("Paprica")
-    if del_value is not None:
-        print(f"✔ Se borro exitosamente el valor {del_value}")
-    else:
-        print(f"❌ No se encontro el valor a borrar")
+    # Borrando lista
+    My_List.delete_first_node()
 
-    print("_______________________________________")
-
-    #Imprimiendo lista 
+    # Imprimiendo lista
     My_List.print_list()
 
     print("\n---Insertando dato intermedio---")
@@ -198,18 +148,12 @@ def main():
     for data in data_to_search:
         foud_value = My_List.search(data)
         if foud_value:
-            print(f"✔Se encontro en la lista: {foud_value}")
+            print(f"✔️Se encontro en la lista: {foud_value}")
         else:
             print(f"❌Elemento no encontrado: {data}")
 
-    #Recorrer la lista 
-    #for value in My_List.head.iter():
-        #print(f"{value},")
-
-    # 2 Coloco el codigo en ejcutable
-    #test_node = Node("Prueba")
-    #print(f"Valor del nodo: {test_node.data}")
 
 # Evaluo el valor de __name__
 if __name__ == "__main__":
     main()
+
